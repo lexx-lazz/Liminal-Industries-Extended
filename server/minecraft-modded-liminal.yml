@@ -1,0 +1,26 @@
+
+services:
+  minecraft-modded-liminal:
+    image: itzg/minecraft-server:java17
+    container_name: minecraft-modded-liminal
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - "${SERVER_PORTS}"
+    environment:
+      EULA: "TRUE"
+      TYPE: AUTO_CURSEFORGE
+      CF_SLUG: liminal-industries
+      CF_FILE_ID: "7397248"
+      CURSEFORGE_FILES: cave-dweller-fabric-neoforge-port,sever-side-horror
+      MEMORY: 8G
+      USE_AIKAR_FLAGS: "true"
+      ENABLE_WHITELIST: "TRUE"
+      ENFORCE_WHITELIST: "TRUE"
+      ENABLE_COMMAND_BLOCK: "TRUE"
+      DIFFICULTY: hard
+      STOP_DURATION: 300
+    stop_grace_period: 6m
+    volumes:
+      - /opt/minecraft-modded-liminal:/data

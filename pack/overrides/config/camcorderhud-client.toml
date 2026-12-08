@@ -1,0 +1,113 @@
+
+#Found footage style camera
+[camera]
+	#Enables the handheld camera: procedural shake, look/strafe roll,
+	#stronger view bob and no sprinting FOV change.
+	enableRealCamera = true
+	#How much the camera rolls when you turn.
+	#Range: 0.0 ~ 10.0
+	lookRollMultiplier = 0.0
+	#How much the camera rolls when you strafe.
+	#Range: 0.0 ~ 10.0
+	strafeRollMultiplier = 3.0
+	#Makes the rendered view rotation lag behind where you are actually looking.
+	enableSmoothCamera = true
+	#Amount of view rotation smoothing. 0 disables it, values close to 1 are very floaty.
+	#Range: 0.0 ~ 1.0
+	cameraSmoothing = 0.7
+	#How far the view overruns a fast turn before settling back, like a camera
+	#with weight. 0.0 never overshoots, 0.5 overshoots by about 3%, 1.0 by 16%.
+	#Range: 0.0 ~ 1.0
+	cameraOvershoot = 0.0
+	#Overall amount of handheld shake. 0 disables the shake entirely.
+	#Range: 0.0 ~ 2.0
+	shakeMultiplier = 0.20000000298023224
+	#How much of the shake is left while standing still, relative to moving.
+	#The two are close on purpose: moving is meant to read through the gait sway
+	#below, not through more randomness. 0.0 holds still until you move.
+	#Range: 0.0 ~ 1.0
+	idleShakeMultiplier = 0.5
+	#How much of the shake is left while crouching, since bracing yourself is
+	#what you do when you are moving carefully.
+	#Range: 0.0 ~ 1.0
+	sneakShakeMultiplier = 0.35
+	#Size of the steady sway locked to your walk cycle. This is the part that
+	#reads as walking rather than as the camera being shaken. 0 disables it.
+	#Range: 0.0 ~ 2.0
+	gaitSwayMultiplier = 1.0
+	#Size of the bump the camera gets on every footfall. 0 disables it.
+	#Range: 0.0 ~ 2.0
+	stepShakeMultiplier = 0.6
+	#How far the camera leans back when you start moving and forward when you
+	#stop. 0 disables it.
+	#Range: 0.0 ~ 2.0
+	accelerationLean = 0.6
+
+#Motion warning shown on startup
+[warning]
+	#Shows a motion sensitivity warning once per launch, before the main menu.
+	showOnStartup = true
+
+#Lens artifacts. These run before the composite filter below, the way glass
+#comes before tape, so the filter and the tape noise land on top of them.
+[lens]
+	#Splits the red and blue channels apart towards the edges of the frame, the
+	#way a cheap lens focuses the two at slightly different magnifications.
+	enabled = true
+	#How far apart the channels are pulled in the corners of the frame, measured
+	#in screen pixels per axis, so it looks the same at any resolution. The centre
+	#of the picture is always clean, because a real lens is sharp on axis and worst
+	#at the edge of its field.
+	#Bear in mind the composite filter below runs after this and its chroma lowpass
+	#eats small colour offsets, so with the filter on this needs more than it would
+	#on its own. 4.0 is a visible fringe at the edges, 12.0 is a bad lens, and the
+	#top of the range is far past anything a real camera did. 0 turns it off.
+	#Range: 0.0 ~ 40.0
+	chromaticAberration = 4.0
+
+#Composite video simulation
+[ntsc]
+	#Runs the NTSC composite filter over the world. This is NTSC-Adaptive
+	#(Themaister/Hyllian) from slang-shaders, at its Composite preset defaults.
+	enabled = true
+	#Phase mode. 2 is the NES style with strong artifact colours (32 taps);
+	#3 is the SNES/Mega Drive look, subtler and cheaper (24 taps).
+	#Range: 2 ~ 3
+	phase = 2
+	#Colour saturation.
+	#Range: 0.0 ~ 2.0
+	saturation = 1.0
+	#Brightness.
+	#Range: 0.0 ~ 1.5
+	brightness = 1.0
+	#Artifacting: luma bleeding into the colour channels. This is what produces
+	#false colour on sharp edges.
+	#Range: 0.0 ~ 5.0
+	artifacting = 1.0
+	#Fringing: colour bleeding back into luma, i.e. dot crawl.
+	#Range: 0.0 ~ 5.0
+	fringing = 1.0
+	#Tape noise, added to the composite signal before it is decoded so it comes
+	#out smeared along the scanline like real analog noise rather than as pixel
+	#static. 0.05 lands around 3/255 of grain; 0 turns it off.
+	#Range: 0.0 ~ 0.5
+	noise = 0.05
+
+#Camcorder on screen display
+[hud]
+	#Record indicator, tape counter, battery and timestamp.
+	enabled = true
+	#Whether the timestamp shows your real date and time. Turn this off to use
+	#in-game time instead, e.g. when recording.
+	useSystemClock = true
+	#Font for the OSD, as a resource location. Minecraft picks fonts per text
+	#style, so any font a resource pack defines under assets/<ns>/font/<name>.json
+	#works here. camcorderhud:camcorder is VCR OSD Mono, shipped in the mod jar.
+	#Also available: minecraft:default, minecraft:uniform, minecraft:alt.
+	font = "camcorderhud:camcorder"
+	#How much larger than the normal GUI scale the OSD is drawn. It has to be
+	#oversized: the composite buffer is 640 wide, so at normal scale the glyphs
+	#land on about three pixels of tape and turn to mush.
+	#Range: 0.5 ~ 4.0
+	scale = 1.2
+

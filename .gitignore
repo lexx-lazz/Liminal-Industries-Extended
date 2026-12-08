@@ -1,0 +1,47 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+/secrets/
+
+# Sensitivity: not sensitive. The pack's config files are ordinary mod settings and are
+# tracked like any other source under pack/overrides/config/. No .example copies.
+
+# Agent material. Local to this machine, and STATE.md routinely quotes real names and paths.
+# CLAUDE.md must stay at the repo ROOT — the tooling finds it there by name — so it is
+# ignored rather than moved. Anchored so a file of the same name inside the pack is kept.
+/CLAUDE.md
+/AGENTS.md
+/HANDOFF*.md
+/.claude/
+/.codex/
+/.cursor/
+/.aider*
+
+# Runtime data, logs, backups and scratch. Everything here is ROOT-ANCHORED on purpose:
+# pack/overrides/kubejs/data/ is real pack content, and a bare `data/` would hide it.
+/data/
+/logs/
+/backups/
+/output/
+/scratch/
+/archive/
+/testing-data/
+/reference/
+
+# Build output: the CurseForge import zip is rebuilt from pack/ with run.bat build.
+/dist/
+/build/
+
+# Python
+__pycache__/
+*.py[cod]
+/.venv/
+
+# Editor / OS
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
