@@ -1,1 +1,67 @@
-[]
+[
+  {
+    "mob": [
+      "monsters_from_the_backrooms:hounds_monster",
+      "monsters_from_the_backrooms:bacteria_monster",
+      "monsters_from_the_backrooms:clumps_monster",
+      "monsters_from_the_backrooms:partygoer_monster",
+      "monsters_from_the_backrooms:skin_stealer_monster",
+      "monsters_from_the_backrooms:smiler_monster",
+      "monsters_from_the_backrooms:facelings_monster",
+      "weeping_angels:weeping_angel",
+      "backroomslife:agressiv_still_life_steve",
+      "backroomslife:agressive_still_life_alex"
+    ],
+    "when": "position",
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "backroomslife:still_life_steve",
+      "backroomslife:still_life_alex"
+    ],
+    "when": "position",
+    "mincount": {
+      "amount": 1,
+      "mob": [
+        "backroomslife:still_life_steve",
+        "backroomslife:still_life_alex"
+      ],
+      "perplayer": true
+    },
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "backroomslife:still_life_steve",
+      "backroomslife:still_life_alex"
+    ],
+    "when": "position",
+    "random": 0.5,
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "backroomslife:hazmat_worker",
+      "backroomslife:hazmat_still_life"
+    ],
+    "when": "position",
+    "mincount": {
+      "amount": 1,
+      "mob": [
+        "backroomslife:hazmat_worker",
+        "backroomslife:hazmat_still_life"
+      ]
+    },
+    "result": "deny"
+  },
+  {
+    "mob": [
+      "backroomslife:hazmat_worker",
+      "backroomslife:hazmat_still_life"
+    ],
+    "when": "position",
+    "random": 0.95,
+    "result": "deny"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "backrooms:the_backrooms",
+  "spawners": {
+    "type": "monsters_from_the_backrooms:bacteria_monster",
+    "weight": 2,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

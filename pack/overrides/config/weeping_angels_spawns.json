@@ -23,9 +23,9 @@
   "backrooms:the_backrooms": {
     "mobCategory": "MONSTER",
     "minCount": 1,
-    "maxCount": 4,
-    "spawnWeight": 8,
-    "canSpawnHere": false
+    "maxCount": 1,
+    "spawnWeight": 3,
+    "canSpawnHere": true
   },
   "backrooms:the_poolrooms": {
     "mobCategory": "MONSTER",

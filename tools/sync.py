@@ -45,6 +45,7 @@ SKIP = {
     "kubejs/data/.vscode",
     "fancymenu_data/fancymenu_temp",
     "fancymenu_data/cached_data",
+    "fancymenu_data/last_world.fmdata",
 }
 
 

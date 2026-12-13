@@ -1,4 +1,3 @@
-
 services:
   minecraft-modded-liminal:
     image: itzg/minecraft-server:java17
@@ -8,13 +7,17 @@ services:
     stdin_open: true
     ports:
       - "${SERVER_PORTS}"
+      - "${VOICE_PORTS}"
     environment:
       EULA: "TRUE"
       TYPE: AUTO_CURSEFORGE
-      CF_SLUG: liminal-industries
-      CF_FILE_ID: "7397248"
-      CURSEFORGE_FILES: cave-dweller-fabric-neoforge-port,sever-side-horror
-      MEMORY: 8G
+      CF_SLUG: custom
+      CF_MODPACK_ZIP: /data/modpack/Liminal-Industries-Extended.zip
+      CF_EXCLUDE_MODS: "1639288,990406,1649629"
+      CF_FORCE_INCLUDE_MODS: "1524879"
+      CF_FORCE_SYNCHRONIZE: "true"
+      LEVEL: world-extended
+      MEMORY: 5G
       USE_AIKAR_FLAGS: "true"
       ENABLE_WHITELIST: "TRUE"
       ENFORCE_WHITELIST: "TRUE"

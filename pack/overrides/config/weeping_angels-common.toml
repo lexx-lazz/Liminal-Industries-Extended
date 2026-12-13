@@ -15,14 +15,14 @@
 [teleporting]
 	#Range for teleportation.
 	#Range: > 1
-	teleport_range = 400
+	teleport_range = 16
 	#Allow teleporting across dimensions?
-	interdimensional_teleporting = true
+	interdimensional_teleporting = false
 	#Allow Angel theft?
 	angel_theft = true
 	#Chance of teleportation occurring.
 	#Range: 1 ~ 100
-	teleport_chance = 50
+	teleport_chance = 1
 	#Dimensions where teleportation is banned.
 	banned_dimensions = ["minecraft:the_end"]
 

@@ -13,7 +13,7 @@ apply (surface biome settings don't matter here).
 
 ## When it spawns
 
-A player counts only if: survival or adventure, alive, at or below `spawn_height` (40),
+A player counts only if: survival or adventure, alive, at or below `spawn_height` (320, so any height),
 sky light ≤ `sky_light_level`, block light ≤ `block_light_level`.
 
 1. While at least one player counts, the spawn timer ticks. Target is a random
@@ -30,7 +30,7 @@ sky light ≤ `sky_light_level`, block light ≤ `block_light_level`.
 The light ≤ 12 rule is the likely reason it rarely appears: the Backrooms is lit by
 fluorescent lights. It shows up where lights are broken or out.
 
-## Rare-encounter settings (proposed, not applied)
+## Rare-encounter settings (applied)
 
 ```json
 "can_spawn_min": 1800,
@@ -47,4 +47,7 @@ fluorescent lights. It shows up where lights are broken or out.
   modifier (`forge:add_spawns` on `backrooms:the_backrooms`) or In Control (installed).
 - The overworld dimension type has `monster_spawn_light_level: 0`: naturally spawning
   monsters need total darkness.
+- The evil mobs, Cave Dweller included, are placed by
+  `kubejs/server_scripts/horror_spawns.js`: rarely, in the dark, on real floors, out of sight.
+  Its settings are at the top of the file. In Control denies their natural spawns.
 - The pack spawns its own mobs through `kubejs/data/backrooms/functions/spawner_*`.
